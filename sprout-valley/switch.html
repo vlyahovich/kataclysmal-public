@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sprout Valley – Nintendo Switch</title>
+	<!-- The game links here, not to the eShop, so the store page can change without a game update. -->
+	<noscript><meta http-equiv="refresh" content="0; url=https://www.nintendo.com/us/store/products/sprout-valley-switch/"></noscript>
+	<link rel="stylesheet" href="../css/site.css">
+	<script>
+		// Nintendo has one store per region: the Americas by locale, Europe by country page, Oceania on ec.nintendo.com.
+		(function () {
+			var americas = "https://www.nintendo.com/%s/store/products/sprout-valley-switch/";
+			var europe = "https://www.nintendo.com/%s/Games/Nintendo-Switch-games/Game-2436980.html";
+			var oceania = "https://ec.nintendo.com/%s/en/titles/70010000067098";
+			var lang = (navigator.language || "en-US").toLowerCase();
+			var base = lang.split("-")[0];
+			var url = americas.replace("%s", "us");
+
+			if (lang === "en-au" || lang === "en-nz") {
+				url = oceania.replace("%s", lang.slice(3).toUpperCase());
+			} else if (lang === "en-ca" || lang === "es-mx") {
+				url = americas.replace("%s", lang);
+			} else if (lang === "en-gb" || lang === "en-ie" || lang === "en-za") {
+				url = europe.replace("%s", "en-gb");
+			} else if (lang === "de-at") {
+				url = europe.replace("%s", "de-at");
+			} else if (base === "de" || base === "fr" || base === "it" || base === "nl") {
+				url = europe.replace("%s", base + "-" + base);
+			} else if (base === "es" && lang !== "es-us") {
+				url = europe.replace("%s", "es-es");
+			} else if (lang === "pt-pt") {
+				url = europe.replace("%s", "pt-pt");
+			} else if (base === "pl" || base === "ru" || base === "bg") {
+				url = europe.replace("%s", "en-gb");
+			}
+
+			document.addEventListener("DOMContentLoaded", function () {
+				document.getElementById("store").href = url;
+			});
+			location.replace(url);
+		})();
+	</script>
+</head>
+<body>
+	<header class="site-header"><a href="../">Kataclysmal Games</a></header>
+	<main>
+		<h1>Nintendo Switch</h1>
+		<p class="subtitle">Sprout Valley</p>
+		<p>Taking you to the Nintendo eShop. If nothing happens,
+			<a id="store" href="https://www.nintendo.com/us/store/products/sprout-valley-switch/">open the store page</a>.</p>
+	</main>
+	<footer class="site-footer">© Kataclysmal Games</footer>
+</body>
+</html>
