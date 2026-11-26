@@ -4,21 +4,98 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Kataclysmal Games</title>
+	<meta name="description" content="Cozy indie games by Kataclysmal Games: Sprout Valley and Kazura.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+	<link rel="icon" href="favicon.ico" sizes="48x48">
+	<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+	<link rel="apple-touch-icon" href="apple-touch-icon.png">
 	<link rel="stylesheet" href="css/site.css">
 </head>
-<body>
-	<main>
-		<h1>Kataclysmal Games</h1>
-		<p class="subtitle">Legal pages and feedback for our games.</p>
-		<ul class="games">
-			<li>
-				<strong>Sprout Valley</strong>
-				<a href="sprout-valley/terms.html">Terms &amp; Conditions</a>
-				<a href="sprout-valley/privacy.html">Privacy Policy</a>
-				<a href="sprout-valley/feedback.html">Send feedback</a>
-			</li>
-		</ul>
-	</main>
+<body class="home">
+	<header class="studio">
+		<img class="logo" src="images/logo.png" width="96" height="96" alt="">
+		<div>
+			<h1>Kataclysmal Games</h1>
+			<p>Cozy little games</p>
+		</div>
+	</header>
+
+	<article class="game" id="sprout-valley">
+		<div class="gallery">
+			<img class="shot pixel" src="images/sprout-valley-island.webp" width="1280" height="720" alt="Sprout Valley: Nico the cat on a sunny island farm">
+			<div class="thumbs">
+				<button type="button" aria-pressed="true"><img class="pixel" src="images/sprout-valley-island.webp" alt="Island farm by day"></button>
+				<button type="button" aria-pressed="false"><img class="pixel" src="images/sprout-valley-evening.webp" alt="The farm in the evening" loading="lazy"></button>
+				<button type="button" aria-pressed="false"><img class="pixel" src="images/sprout-valley-night.webp" alt="Street lamps lighting the yard at night" loading="lazy"></button>
+				<button type="button" aria-pressed="false"><img class="pixel" src="images/sprout-valley-fog.webp" alt="The island on a foggy morning" loading="lazy"></button>
+			</div>
+		</div>
+		<div class="about">
+			<h2>Sprout Valley</h2>
+			<p class="genre">Farming · PC, Mac, Switch, iOS, Android</p>
+			<p>A cozy farming game about Nico, a cat looking for a quiet place to live. Raise crops, craft and furnish your island home, then sail off to the islands nearby.</p>
+			<div class="stores">
+				<a class="store" href="https://store.steampowered.com/app/1964820/Sprout_Valley/">Steam</a>
+				<a class="store" href="sprout-valley/switch.html">Nintendo Switch</a>
+				<a class="store" href="https://apps.apple.com/app/id1612973798">App Store</a>
+				<a class="store" href="https://play.google.com/store/apps/details?id=com.kataclysmal.sproutvalley">Google Play</a>
+				<a class="store" href="https://zefrost.itch.io/sprout-valley">itch.io</a>
+			</div>
+			<p class="legal">
+				<a class="feedback" href="sprout-valley/feedback.html">Send feedback</a>
+				<a href="sprout-valley/terms.html">Terms</a>
+				<a href="sprout-valley/privacy.html">Privacy</a>
+			</p>
+		</div>
+	</article>
+
+	<article class="game" id="kazura">
+		<div class="gallery">
+			<img class="shot" src="images/kazura-flooded-town.webp" width="1280" height="720" alt="Kazura: garden islands in a flooded town, linked by canals">
+			<div class="thumbs">
+				<button type="button" aria-pressed="true"><img src="images/kazura-flooded-town.webp" alt="Flooded town"></button>
+				<button type="button" aria-pressed="false"><img src="images/kazura-overgrowth.webp" alt="A solved garden bed growing over a wrecked car" loading="lazy"></button>
+				<button type="button" aria-pressed="false"><img src="images/kazura-rain.webp" alt="A 6×6 garden bed in the rain" loading="lazy"></button>
+				<button type="button" aria-pressed="false"><img src="images/kazura-stargazer.webp" alt="Lantern-lit rooftop gardens at night" loading="lazy"></button>
+			</div>
+		</div>
+		<div class="about">
+			<h2>Kazura</h2>
+			<p class="genre">Sudoku · Windows, macOS, Linux · free demo in the browser</p>
+			<p>A cozy sudoku game after the end of the world. Solve the garden bed on each island and plants grow back over the ruins, then the next island rises out of the fog. Seven levels and a night one, with beds from 4×4 up to 9×9.</p>
+			<div class="stores">
+				<a class="store" href="https://zefrost.itch.io/kazura">itch.io</a>
+			</div>
+			<p class="legal">
+				<a class="feedback" href="kazura/feedback.html">Send feedback</a>
+				<a href="kazura/terms.html">Terms</a>
+				<a href="kazura/privacy.html">Privacy</a>
+			</p>
+		</div>
+	</article>
+
 	<footer class="site-footer">© Kataclysmal Games</footer>
+
+	<script>
+		// Thumbnails swap the big screenshot; without script the first shot still shows.
+		document.querySelectorAll(".gallery").forEach(function (gallery) {
+			var shot = gallery.querySelector(".shot");
+			var buttons = gallery.querySelectorAll(".thumbs button");
+
+			buttons.forEach(function (button) {
+				button.addEventListener("click", function () {
+					var img = button.querySelector("img");
+
+					shot.src = img.src;
+					shot.alt = img.alt;
+					buttons.forEach(function (other) {
+						other.setAttribute("aria-pressed", other === button ? "true" : "false");
+					});
+				});
+			});
+		});
+	</script>
 </body>
 </html>

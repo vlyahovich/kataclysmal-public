@@ -46,6 +46,9 @@ main {
 }
 
 .site-header a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
 	color: var(--ink-muted);
 	font-weight: 600;
 	text-decoration: none;
@@ -92,29 +95,6 @@ hr {
 	padding-bottom: 32px;
 }
 
-.games {
-	padding: 0;
-	list-style: none;
-}
-
-.games li {
-	padding: 12px 0;
-	border-bottom: 1px solid var(--rule);
-}
-
-.games li:last-child {
-	border-bottom: 0;
-}
-
-.games strong {
-	display: block;
-	margin-bottom: 4px;
-}
-
-.games a + a {
-	margin-left: 16px;
-}
-
 @media (max-width: 480px) {
 	main {
 		padding: 20px 16px;
@@ -122,4 +102,245 @@ hr {
 		border-left: 0;
 		border-right: 0;
 	}
+}
+
+/* Home: one wide band per game, screenshots beside the pitch, stacked on phones. */
+
+.home {
+	--display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.home .studio,
+.home .game,
+.home .site-footer {
+	max-width: 1080px;
+	margin: 0 auto;
+	padding-left: max(16px, env(safe-area-inset-left, 0px));
+	padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.studio {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	padding-block: 48px 32px;
+}
+
+.studio .logo {
+	flex: none;
+	width: clamp(64px, 14vw, 96px);
+	height: auto;
+}
+
+.studio div {
+	min-width: 0;
+}
+
+.studio h1 {
+	font-family: var(--display);
+	font-size: clamp(2.2rem, 6vw, 3.6rem);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.05;
+	text-wrap: balance;
+}
+
+.studio p {
+	margin: 8px 0 0;
+	color: var(--ink-muted);
+	font-size: 1.1rem;
+}
+
+.game {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	gap: 32px;
+	align-items: start;
+	padding-block: 32px;
+	border-top: 1px solid var(--rule);
+}
+
+.game:nth-of-type(even) .gallery {
+	order: 2;
+}
+
+.gallery {
+	display: grid;
+	gap: 10px;
+}
+
+.shot {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: 10px;
+	box-shadow: 0 10px 30px -12px rgb(47 36 24 / 0.45);
+	background: var(--rule);
+}
+
+.pixel {
+	image-rendering: pixelated;
+}
+
+.thumbs {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.thumbs button {
+	padding: 0;
+	border: 2px solid transparent;
+	border-radius: 7px;
+	background: none;
+	cursor: pointer;
+	overflow: hidden;
+	opacity: 0.7;
+	transition: opacity 0.15s, border-color 0.15s;
+}
+
+.thumbs button:hover,
+.thumbs button[aria-pressed="true"] {
+	opacity: 1;
+}
+
+.thumbs button[aria-pressed="true"] {
+	border-color: var(--accent);
+}
+
+.thumbs button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.thumbs img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.about {
+	min-width: 0;
+}
+
+.about h2 {
+	margin: 0;
+	font-family: var(--display);
+	font-size: clamp(1.8rem, 4vw, 2.4rem);
+	font-weight: 800;
+	letter-spacing: -0.01em;
+	line-height: 1.1;
+}
+
+.genre {
+	margin: 6px 0 16px;
+	color: var(--ink-muted);
+	font-size: 0.85rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.about > p {
+	max-width: 62ch;
+}
+
+.stores {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 20px;
+}
+
+.store {
+	padding: 8px 16px;
+	border-radius: 999px;
+	background: var(--accent);
+	color: var(--surface);
+	font-family: var(--display);
+	font-weight: 600;
+	text-decoration: none;
+	transition: transform 0.15s;
+}
+
+.store:hover {
+	transform: translateY(-1px);
+}
+
+.store:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
+}
+
+.legal {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin-top: 20px;
+	font-size: 0.9rem;
+}
+
+.home .site-footer {
+	padding-block: 24px 40px;
+	border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 760px) {
+	.game {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+	}
+
+	.game:nth-of-type(even) .gallery {
+		order: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.thumbs button,
+	.store {
+		transition: none;
+	}
+
+	.store:hover {
+		transform: none;
+	}
+}
+
+/* A soft tint of the accent: reads as a button beside the store buttons but stays second to buying. */
+.feedback {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 16px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--accent) 20%, var(--surface));
+	color: var(--ink);
+	font-family: var(--display);
+	font-size: 1rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+/* A speech bubble drawn as a mask, so a theme token colours it; an emoji glyph renders black on Windows. */
+.feedback::before {
+	content: "";
+	width: 16px;
+	height: 16px;
+	background: var(--accent);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v7a1.5 1.5 0 0 1-1.5 1.5H7l-3.5 3V11h0A1.5 1.5 0 0 1 2 9.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v7a1.5 1.5 0 0 1-1.5 1.5H7l-3.5 3V11h0A1.5 1.5 0 0 1 2 9.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.feedback:hover {
+	background: color-mix(in srgb, var(--accent) 32%, var(--surface));
+}
+
+.feedback:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
 }
